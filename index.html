@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rações Ibituruna | Loja</title>
+<style>
+:root{--orange:#ef7d22;--ink:#202124;--green:#39734a;--cream:#fff8f0;--muted:#687078;--line:#e8e8e8}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fafafa}
+header{background:#171717;color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.mark{background:var(--orange);color:#171717;border-radius:12px;padding:8px 10px;font-weight:900}
+header small{display:block;color:#ddd;font-size:11px;font-weight:500}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.primary{background:var(--orange);color:#171717}.dark{background:#222;color:white}.green{background:var(--green);color:white}.outline{background:white;border:1px solid var(--line)}
+.hero{padding:34px 5%;background:linear-gradient(110deg,#fff1e3,#f8f8f5);display:flex;align-items:center;justify-content:space-between;gap:20px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.08;margin:0 0 10px}.hero p{margin:0;color:#545454;max-width:560px}.hero-tag{font-size:12px;font-weight:800;color:#8a4b13;background:#ffe1c4;padding:8px 12px;border-radius:30px;display:inline-block;margin-bottom:12px}
+.wrap{max-width:1180px;margin:auto;padding:24px 5%}.categories{display:flex;gap:9px;overflow:auto;padding:4px 0 16px}.cat{white-space:nowrap;background:white;border:1px solid var(--line);padding:10px 15px;border-radius:30px;cursor:pointer}.cat.active{background:#222;color:white;border-color:#222}
+.toolbar{display:flex;gap:10px;align-items:center;margin:10px 0 20px}.toolbar input{flex:1}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8dadd;border-radius:9px;font:inherit;background:white}label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;min-height:220px}.product .photo{height:92px;border-radius:10px;background:var(--cream);display:grid;place-items:center;font-size:38px;margin-bottom:12px}.product h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px}.price{font-size:19px;font-weight:850;margin:12px 0}.product button{margin-top:auto}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}.section-title h2{font-size:21px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.cartline:last-child{border:0}
+.total{font-size:21px;font-weight:850;text-align:right;margin:14px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.note{background:#f3f7f3;border-left:4px solid var(--green);padding:12px;border-radius:8px;color:#334b38;font-size:13px;margin-top:12px}
+footer{padding:25px 5%;background:#171717;color:#ddd;margin-top:40px;font-size:13px}
+.hidden{display:none!important}.pill{font-size:11px;background:#f0f0f0;border-radius:20px;padding:4px 8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{display:block}.hero button{margin-top:18px}.two{grid-template-columns:1fr}header{padding:12px 4%}.wrap{padding:20px 4%}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.toolbar{flex-direction:column;align-items:stretch}.brand{font-size:16px}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark">RI</span><div>RAÇÕES IBITURUNA<small>Governador Valadares • Entrega</small></div></div><button class="primary" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">🛒 Carrinho <span id="count">0</span></button></header>
+<section class="hero"><div><span class="hero-tag">CUIDADO E CONFIANÇA PARA SEU PET</span><h1>Tudo para seu pet,<br>com entrega em casa.</h1><p>Encontre rações, petiscos e acessórios. Monte seu pedido e escolha finalizar pelo WhatsApp ou pelo site.</p><button class="primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver produtos</button></div><div style="font-size:72px" aria-hidden="true">🐾</div></section>
+<main class="wrap">
+<section id="catalogo"><div class="section-title"><h2>Explore a loja</h2><span class="pill">Catálogo demonstrativo</span></div>
+<nav class="categories" id="cats"></nav>
+<div class="toolbar"><input id="search" placeholder="Buscar produto..." oninput="render()"><select id="sort" onchange="render()" style="max-width:190px"><option value="default">Ordenar produtos</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
+<div class="grid" id="products"></div></section>
+<section class="panel" id="pedido"><div class="section-title"><h2>Seu carrinho</h2><button class="outline" onclick="clearCart()">Limpar</button></div><div id="cart"><p class="muted">Seu carrinho está vazio.</p></div><div class="total" id="total">Total: R$ 0,00</div>
+<div class="section-title"><h2>Dados para entrega</h2></div>
+<div class="note">Na loja definitiva, o telefone será usado para localizar seu cadastro. Para proteger seus dados, a recuperação do endereço e das preferências exigirá confirmação por código enviado pelo WhatsApp.</div>
+<div class="two"><div><label for="name">Nome completo</label><input id="name" autocomplete="name" placeholder="Seu nome"></div><div><label for="phone">WhatsApp / telefone</label><input id="phone" autocomplete="tel" placeholder="(33) 99999-9999"></div></div>
+<label for="address">Endereço de entrega</label><input id="address" autocomplete="street-address" placeholder="Rua, número, bairro">
+<label for="reference">Complemento ou referência (opcional)</label><input id="reference" placeholder="Apartamento, ponto de referência...">
+<div class="section-title"><h2>Como deseja finalizar?</h2></div><div class="actions"><button class="green" onclick="whatsapp()">Finalizar pelo WhatsApp</button><button class="dark" onclick="online()">Pagar pelo site</button></div>
+<p class="muted">O pagamento online será ativado com integração a um intermediador, como Mercado Pago ou outro provedor escolhido. Este protótipo não coleta nem armazena dados de cartão.</p>
+</section>
+</main><footer>Rações Ibituruna • Governador Valadares – MG • WhatsApp (33) 99133-9951<br>Protótipo inicial: cadastro, autenticação, banco de dados e pagamentos ainda precisam de integração para operar em produção.</footer>
+<script>
+const items=[
+{name:"Special Dog Carne Adulto – 15 kg",cat:"Cães",price:109.89,emoji:"🐶"},
+{name:"Special Dog Carne Adulto – 20 kg",cat:"Cães",price:149.89,emoji:"🐶"},
+{name:"Special Dog Plus Adulto – 15 kg",cat:"Cães",price:115.89,emoji:"🐕"},
+{name:"Special Dog Plus Adulto – 20 kg",cat:"Cães",price:159.89,emoji:"🐕"},
+{name:"Special Dog Gold Performance Adulto – 15 kg",cat:"Cães",price:166.89,emoji:"🐕"},
+{name:"Special Dog Gold Performance Filhotes – 15 kg",cat:"Cães",price:177.89,emoji:"🐾"},
+{name:"Bionatural Cordeiro Adulto RP – 10 kg",cat:"Cães",price:202.89,emoji:"🐶"},
+{name:"Bionatural Cordeiro Adulto RP – 15 kg",cat:"Cães",price:269.89,emoji:"🐶"},
+{name:"Zorro Adulto RP – 10 kg",cat:"Cães",price:79.89,emoji:"🐕"},
+{name:"Fiucão – 15 kg",cat:"Cães",price:82.89,emoji:"🐕"},
+{name:"Capitão Dog – 14 kg",cat:"Cães",price:89.89,emoji:"🐕"},
+{name:"Special Cat Adulto Mix Carnes – 10 kg",cat:"Gatos",price:132.89,emoji:"🐈"},
+{name:"Special Cat Adulto Mix Carnes – 20 kg",cat:"Gatos",price:262.89,emoji:"🐈"},
+{name:"Special Cat Castrados – 10 kg",cat:"Gatos",price:142.89,emoji:"🐈"},
+{name:"Special Cat Castrados – 20 kg",cat:"Gatos",price:282.99,emoji:"🐈"},
+{name:"Special Cat Ultralife Adulto Carne – 1 kg",cat:"Gatos",price:18.49,emoji:"🐱"},
+{name:"Qualis Feed Gatos Adultos – 1 kg",cat:"Gatos",price:15.49,emoji:"🐱"},
+{name:"Qualis Feed Gatos Castrados – 1 kg",cat:"Gatos",price:15.89,emoji:"🐱"}
+];
+const categories=["Home","Cães","Gatos","Brinquedos","Petiscos","Acessórios","Utilidades"];
+let active="Home",cart={};
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function initCats(){document.getElementById("cats").innerHTML=categories.map(c=>`<button class="cat ${active===c?'active':''}" onclick="active='${c}';initCats();render()">${c}</button>`).join("")}
+function render(){let q=document.getElementById("search").value.toLowerCase(),list=items.filter(p=>(active==="Home"||p.cat===active)&&p.name.toLowerCase().includes(q));let sort=document.getElementById("sort").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><h3>${p.name}</h3><div class="muted">${p.cat}</div><div class="price">${brl(p.price)}</div><button class="primary" onclick="add('${p.name.replace(/'/g,"\\'")}')">Adicionar ao carrinho</button></article>`).join(""):'<p class="muted">Não há produtos cadastrados nesta categoria no protótipo. Os demais itens serão adicionados à medida que o catálogo for integrado.</p>'}
+function add(name){cart[name]=(cart[name]||0)+1;drawCart()}
+function clearCart(){cart={};drawCart()}
+function drawCart(){let entries=Object.entries(cart),sum=0;document.getElementById("count").textContent=entries.reduce((a,[,n])=>a+n,0);document.getElementById("cart").innerHTML=entries.length?entries.map(([n,q])=>{let p=items.find(x=>x.name===n),s=p.price*q;sum+=s;return `<div class="cartline"><div><b>${n}</b><div class="muted">${brl(p.price)} cada</div></div><div><button class="outline" onclick="qty('${n.replace(/'/g,"\\'")}',-1)">−</button> ${q} <button class="outline" onclick="qty('${n.replace(/'/g,"\\'")}',1)">+</button><div style="text-align:right;font-weight:700">${brl(s)}</div></div></div>`}).join(""):'<p class="muted">Seu carrinho está vazio.</p>';document.getElementById("total").textContent="Total: "+brl(sum)}
+function qty(n,d){cart[n]+=d;if(cart[n]<=0)delete cart[n];drawCart()}
+function orderText(){let entries=Object.entries(cart);if(!entries.length){alert("Adicione ao menos um produto ao carrinho.");return null}let name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),ref=document.getElementById("reference").value.trim();if(!name||!phone||!address){alert("Preencha nome, telefone e endereço de entrega.");return null}let total=entries.reduce((s,[n,q])=>s+items.find(p=>p.name===n).price*q,0);return `Olá! Quero fazer este pedido na Rações Ibituruna:\n\n${entries.map(([n,q])=>`• ${n} — ${q} un.`).join("\n")}\n\nTotal dos produtos: ${brl(total)}\n\nCliente: ${name}\nTelefone: ${phone}\nEndereço: ${address}${ref?"\nReferência: "+ref:""}\n\nPor favor, confirme a disponibilidade e a entrega.`}
+function whatsapp(){let msg=orderText();if(msg)window.open("https://wa.me/5533991339951?text="+encodeURIComponent(msg),"_blank")}
+function online(){let msg=orderText();if(msg)alert("O pedido está pronto, mas o pagamento online ainda depende da configuração de uma conta de pagamento e da integração segura com o site. Nenhum dado de cartão será solicitado aqui.")}
+initCats();render();drawCart();
+</script></body></html>
